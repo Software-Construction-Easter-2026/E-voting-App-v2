@@ -19,7 +19,8 @@ class AuditLogListView(generics.ListAPIView):
         if user := self.request.query_params.get("user"):
             qs = qs.filter(user_identifier__icontains=user)
 
-        return qs
+        return qs[:20]
+
 
 
 class AuditActionTypesView(APIView):
